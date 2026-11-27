@@ -8,7 +8,7 @@ import { AuthService } from '../../services/auth';
   templateUrl: './panel.html',
   styleUrl: './panel.scss',
 })
-export class Panel {
+export class PanelComponent {
 
   authService = inject(AuthService);
   router = inject(Router);

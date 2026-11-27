@@ -26,7 +26,7 @@ export class LoginComponent {
   });
 
   redirectToDashboard() {
-    this.router.navigate(['/']);
+    this.router.navigate(['/panel']);
   }
 
   async login(data: LoginRequest): Promise<boolean> {
