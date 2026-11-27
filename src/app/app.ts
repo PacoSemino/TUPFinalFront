@@ -8,5 +8,8 @@ import { RouterOutlet } from '@angular/router';
   styleUrl: './app.scss'
 })
 export class App {
-  protected readonly title = signal('RestauranteFinal');
+title() {
+throw new Error('Method not implemented.');
+}
+
 }

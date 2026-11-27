@@ -1,0 +1,16 @@
+.actions {
+  display: flex;
+  flex-direction: column;
+  gap: 15px;
+  max-width: 300px;
+
+  button {
+    padding: 12px;
+    background: #2563eb;
+    color: white;
+
+    &:last-child {
+      background: #dc2626;
+    }
+  }
+}
