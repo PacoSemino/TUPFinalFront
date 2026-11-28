@@ -1,0 +1,44 @@
+<h1>Detalle del producto</h1>
+
+@if (menu(); as carta) {
+  @if (producto(); as producto) {
+
+    <div class="producto">
+
+      <div class="fila">
+        <strong>{{ producto.nombre }}</strong>
+
+        <span>
+          @if (producto.precioFinal < producto.precio) {
+            <del>${{ producto.precio }}</del>
+          }
+          ${{ producto.precioFinal }}
+        </span>
+      </div>
+
+      <p>{{ producto.descripcion }}</p>
+
+      @if (producto.destacado) {
+        <p>⭐ Destacado</p>
+      }
+
+      @if (producto.enHappyHour && (carta.descuentoHappyHour ?? 0) > producto.descuento) {
+        <p class="happyHour">
+          Happy hour aplicado: {{ carta.descuentoHappyHour }}%
+        </p>
+      } @else if (producto.descuento > 0) {
+        <p class="descuento">
+          Descuento aplicado: {{ producto.descuento }}%
+        </p>
+      }
+
+    </div>
+
+  } @else {
+    <p>Producto no encontrado</p>
+  }
+}
+
+<button [routerLink]="['/restaurantes', restauranteId, 'menu']">
+  Volver
+</button>

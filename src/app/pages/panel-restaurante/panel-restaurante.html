@@ -1,0 +1,24 @@
+<h1>Panel administrativo</h1>
+<p>Bienvenido al panel de gestión de restaurante</p>
+
+<form (submit)="onsubmit($event)">
+
+    <label for="nombre">Nombre del restaurante:</label>
+    <input type="text" id="nombre" [formField]="formRestauranteChange.nombre">
+
+    <label for="happyInicio">Inicio del happy hour:</label>
+    <input type="time" id="happyInicio" [formField]="formRestauranteChange.happyInicio">
+
+    <label for="happyFin">Fin del happy hour:</label>
+    <input type="time" id="happyFin" [formField]="formRestauranteChange.happyFin">
+
+    <label for="descuentoPorcentaje">Porcentaje de descuento:</label>
+    <input type="number" id="descuentoPorcentaje" [formField]="formRestauranteChange.descuentoPorcentaje">
+
+    <button type="submit" [disabled]="formRestauranteChange().invalid()">
+        Modificar
+    </button>
+
+</form>
+
+<button routerLink="/panel">Volver</button>

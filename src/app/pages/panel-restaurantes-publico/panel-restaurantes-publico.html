@@ -1,0 +1,22 @@
+<h1>Restaurantes</h1>
+<p>Seleccioná un restaurante para ver su carta</p>
+
+<ul>
+  @for (restaurante of restaurantes(); track restaurante.id) {
+    <li>
+      {{ restaurante.nombre }}
+
+      <button [routerLink]="['/restaurantes', restaurante.id, 'menu']">
+        Ver carta
+      </button>
+    </li>
+  } @empty {
+    <li>No hay restaurantes disponibles.</li>
+  }
+</ul>
+
+<!-- <button routerLink="/login">Iniciar sesión</button> // considero que no deberia de haber un bootn de 
+                                                                login ya que el usuario publico no deberia de 
+                                                                poder llegar al login y no le sirve, el perfil 
+                                                                privado debera de guardar el link /login
+--> 

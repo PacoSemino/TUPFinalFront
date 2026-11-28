@@ -1,0 +1,29 @@
+:host {
+  display: block;
+  max-width: 400px;
+  margin: 50px auto;
+  padding: 20px;
+  background: #f8fafc;
+}
+
+h1{
+  color: #2563eb;
+}
+
+form {
+  display: flex;
+  flex-direction: column;
+  gap: 15px;
+
+  input {
+    padding: 8px;
+  }
+}
+
+button {
+    padding: 10px;
+    background: #2563eb;
+    color: white;
+    border-radius: 4px;
+    margin-bottom: 12px;
+}

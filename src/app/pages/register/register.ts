@@ -11,7 +11,6 @@ import { AuthService } from '../../services/auth';
   styleUrl: '../login/auth.scss',
 })
 export class RegisterComponent {
-
   authService = inject(AuthService);
   router = inject(Router);
 
@@ -21,10 +20,10 @@ export class RegisterComponent {
     apellido: '',
     password: '',
     confirmPassword: '',
-    nombreRestaurante: ''
+    nombreRestaurante: '',
   });
 
-  formRegister = form(this.registerModel, data => {
+  formRegister = form(this.registerModel, (data) => {
     required(data.nombre);
     required(data.apellido);
     required(data.email);
@@ -33,7 +32,7 @@ export class RegisterComponent {
     minLength(data.password, 6);
     required(data.confirmPassword);
     minLength(data.confirmPassword, 6);
-    required(data.nombreRestaurante)
+    required(data.nombreRestaurante);
   });
 
   redirectToLogin() {
@@ -44,7 +43,7 @@ export class RegisterComponent {
     return await this.authService.register(data);
   }
 
-   async onsubmit(event: Event) {
+  async onsubmit(event: Event) {
     event.preventDefault();
 
     if (this.formRegister().invalid()) return;

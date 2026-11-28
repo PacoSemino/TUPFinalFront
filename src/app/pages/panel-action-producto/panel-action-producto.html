@@ -1,0 +1,48 @@
+<h1>Panel administrativo</h1>
+<p>{{ productoId ? 'Editar producto' : 'Nuevo producto' }}</p>
+
+@if (!productoId || actual()) {
+  <form (submit)="onsubmit($event)">
+
+    <label>Nombre</label>
+    <input type="text" [formField]="formProducto.nombre">
+
+    <label>Descripción</label>
+    <textarea [formField]="formProducto.descripcion"></textarea>
+
+    <label>Precio</label>
+    <input type="number" [formField]="formProducto.precio">
+
+    <label>
+      <input type="checkbox" [formField]="formProducto.destacado">
+      Destacado
+    </label>
+
+    <button type="submit" [disabled]="formProducto().invalid()">
+      {{ productoId ? 'Modificar' : 'Crear' }}
+    </button>
+
+  </form>
+}
+
+@if (actual(); as producto) {
+
+  <form (submit)="$event.preventDefault(); cambiarPromocion({ descuento: porcentaje.valueAsNumber })">
+
+    <label>Descuento (%)</label>
+    <input #porcentaje type="number" min="0" max="100"
+      required [value]="producto.descuento">
+
+    <button type="submit">Guardar descuento</button>
+
+  </form>
+
+  <button (click)="cambiarPromocion({ happyHour: !producto.happyHour })">
+    {{ producto.happyHour ? 'Deshabilitar' : 'Habilitar' }} happy hour
+  </button>
+
+}
+
+<button [routerLink]="['/categorias', categoriaId, 'productos']">
+  Volver
+</button>

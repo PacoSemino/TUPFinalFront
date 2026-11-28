@@ -1,0 +1,77 @@
+@if (menu(); as carta) {
+
+  <h1>{{ carta.nombre }}</h1>
+
+  @if (carta.happyHourActivo) {
+    <div class="happyInfo">
+      <p>Happy hour activo: {{ carta.descuentoHappyHour }}%</p>
+      <p>Horario: {{ carta.happyInicio }} - {{ carta.happyFin }}</p>
+    </div>
+  }
+
+  <div class="filtros">
+
+    <input type="text" placeholder="Buscar producto"
+      #busqueda (input)="nombre.set(busqueda.value)">
+
+    <select #filtro (change)="categoriaId.set(+filtro.value)">
+      <option value="0">Todas las categorías</option>
+
+      @for (categoria of carta.categorias; track categoria.id) {
+        <option [value]="categoria.id">{{ categoria.nombre }}</option>
+      }
+    </select>
+
+  </div>
+
+  @for (categoria of carta.categorias; track categoria.id) {
+    @if (categoriaId() === 0 || categoriaId() === categoria.id) {
+
+      <h2>{{ categoria.nombre }}</h2>
+
+      @for (producto of categoria.productos; track producto.id) {
+        @if (producto.nombre.toLowerCase().includes(nombre().toLowerCase())) {
+
+          <div class="producto">
+
+            <div class="fila">
+              <strong>{{ producto.nombre }}</strong>
+
+              <span>
+                @if (producto.precioFinal < producto.precio) {
+                  <del>${{ producto.precio }}</del>
+                }
+
+                ${{ producto.precioFinal }}
+
+                <button [routerLink]="['/restaurantes', carta.id, 'menu', producto.id]">
+                  Ver detalle
+                </button>
+              </span>
+            </div>
+
+            <p>{{ producto.descripcion }}</p>
+
+            @if (producto.destacado) {
+              <p>⭐ Destacado</p>
+            }
+
+            @if (producto.enHappyHour && (carta.descuentoHappyHour ?? 0) > producto.descuento) {
+              <p class="happyHour">
+                Happy hour aplicado: {{ carta.descuentoHappyHour }}%
+              </p>
+            } @else if (producto.descuento > 0) {
+              <p class="descuento">
+                Descuento aplicado: {{ producto.descuento }}%
+              </p>
+            }
+
+          </div>
+
+        }
+      }
+    }
+  }
+}
+
+<button routerLink="/restaurants">Volver</button>

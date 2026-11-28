@@ -1,0 +1,29 @@
+:host {
+  display: block;
+  max-width: 400px;
+  margin: 50px auto;
+  padding: 20px;
+  background: #f8fafc;
+}
+
+h1 {
+  color: #2563eb;
+}
+
+ul {
+  padding: 0;
+}
+
+li {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 10px;
+}
+
+button {
+  padding: 10px;
+  background: #2563eb;
+  color: white;
+}
+

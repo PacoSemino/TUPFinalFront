@@ -1,0 +1,20 @@
+<h1>Categorías</h1>
+<p>Bienvenido al panel de gestión de categorias</p>
+<button routerLink="/categorias/crear">Crear categoría</button>
+@if (categorias(); as lista) {
+  <ul>
+    @for (categoria of lista; track categoria.id) {
+      <li>
+        <span>{{ categoria.nombre }}</span>
+        <button [routerLink]="['/categorias', categoria.id]">Modificar</button>
+        <button class="eliminar" (click)="onDelete(categoria)">Eliminar</button>
+       <button [routerLink]="['/categorias', categoria.id, 'productos']">
+            Productos
+        </button>
+      </li>
+    } @empty {
+      <li>Todavía no hay categorías.</li>
+    }
+  </ul>
+}
+<button routerLink="/panel">Volver</button>

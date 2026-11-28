@@ -1,0 +1,23 @@
+<h1>Panel administrativo</h1>
+<p>Bienvenido al panel de gestión de usuarios</p>
+
+<form (submit)="onsubmit($event)">
+
+    <label for="email">Email:</label>
+    <input type="email" id="email" [formField]="formUserModifed.email">
+
+    <label for="nombre">Nombre:</label>
+    <input type="text" id="nombre" [formField]="formUserModifed.nombre">
+
+    <label for="apellido">Apellido:</label>
+    <input type="text" id="apellido" [formField]="formUserModifed.apellido">
+
+    <button type="submit" [disabled]="formUserModifed().invalid()">
+        modificar usuario
+    </button>
+    <button type="button" (click)="ondelete()" [disabled]="formUserModifed().invalid()">
+        eliminar usuario
+    </button>
+</form>
+
+<button routerLink="/panel">Volver</button>

@@ -1,0 +1,26 @@
+<h1>Productos de la categoría</h1>
+<p>Bienvenido al panel de gestión de productos</p>
+
+<button [routerLink]="['/categorias', id, 'productos', 'crear']">
+  Crear producto
+</button>
+
+<ul>
+  @for (producto of productos(); track producto.id) {
+    <li>
+      {{ producto.nombre }} - ${{ producto.precio }}
+
+      <button [routerLink]="['/categorias', id, 'productos', producto.id]">
+        Modificar
+      </button>
+
+      <button class="eliminar" (click)="onDelete(producto)">
+        Eliminar
+      </button>
+    </li>
+  } @empty {
+    <li>No hay productos.</li>
+  }
+</ul>
+
+<button routerLink="/categorias">Volver</button>

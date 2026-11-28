@@ -11,16 +11,15 @@ import { Router, RouterLink } from '@angular/router';
   styleUrl: './auth.scss',
 })
 export class LoginComponent {
-
   authService = inject(AuthService);
   router = inject(Router);
 
   loginModel = signal<LoginRequest>({
     email: '',
-    password: ''
+    password: '',
   });
 
-  formLogin = form(this.loginModel, data => {
+  formLogin = form(this.loginModel, (data) => {
     required(data.email);
     required(data.password);
   });
@@ -47,5 +46,4 @@ export class LoginComponent {
       alert('Credenciales incorrectas o error de conexión');
     }
   }
-  
 }

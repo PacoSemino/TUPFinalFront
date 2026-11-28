@@ -1,0 +1,16 @@
+<h1>Panel administrativo</h1>
+<p>{{ id ? 'Editar categoría' : 'Nueva categoría' }}</p>
+
+<form (submit)="onsubmit($event)">
+
+  <label for="nombre">Nombre de la categoría</label>
+  <input type="text" id="nombre"
+    [formField]="formCategoria.nombre">
+
+  <button type="submit" [disabled]="formCategoria().invalid()">
+    {{ id ? 'Modificar' : 'Crear' }}
+  </button>
+
+</form>
+
+<button routerLink="/categorias">Volver</button>

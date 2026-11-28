@@ -1,0 +1,39 @@
+:host {
+  display: block;
+  max-width: 600px;
+  margin: 50px auto;
+  padding: 20px;
+  background: #f8fafc;
+}
+
+h1 {
+  color: #2563eb;
+}
+
+.producto {
+  padding: 15px 0;
+}
+
+.fila {
+  display: flex;
+  justify-content: space-between;
+}
+
+del {
+  color: #888;
+}
+
+.descuento {
+  color: green;
+}
+
+.happyHour {
+  color: #2563eb;
+}
+
+button {
+  margin-top: 20px;
+  padding: 10px;
+  background: #2563eb;
+  color: white;
+}
