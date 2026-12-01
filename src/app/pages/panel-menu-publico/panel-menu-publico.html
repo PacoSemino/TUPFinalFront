@@ -33,7 +33,7 @@
       <h2>{{ categoria.nombre }}</h2>
 
       @for (producto of categoria.productos; track producto.id) {
-        @if (producto.nombre.toLowerCase().includes(nombre().toLowerCase())) {
+        @if (producto.nombre.toLowerCase().startsWith(nombre().toLowerCase())) {
 
           <div class="producto">
 
