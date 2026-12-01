@@ -11,6 +11,7 @@ import { UsersService } from '../../services/users';
   styleUrl: './panel-usuarios.scss',
 })
 export class PanelUsuariosComponent {
+  mensaje = signal('');
 
   usersService = inject(UsersService);
   router = inject(Router);
@@ -50,9 +51,9 @@ export class PanelUsuariosComponent {
     const result = await this.modify(this.userModel());
 
     if (result) {
-      alert('Usuario modificado correctamente');
+      this.mensaje.set('Usuario modificado correctamente');
     } else {
-      alert('Error al modificar usuario');
+      this.mensaje.set('Error al modificar usuario');
     }
   }
 
@@ -62,9 +63,9 @@ export class PanelUsuariosComponent {
     const result = await this.delete();
 
     if (result) {
-      alert('Usuario eliminado correctamente');
+      this.mensaje.set('Usuario eliminado correctamente');
     } else {
-      alert('Error al eliminar usuario');
+      this.mensaje.set('Error al eliminar usuario');
     }
   } 
 }

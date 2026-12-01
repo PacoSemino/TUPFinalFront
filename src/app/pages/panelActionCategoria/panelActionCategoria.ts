@@ -48,7 +48,6 @@ export class PanelActionCategoriaComponent {
       this.categoriaModel().nombre.trim()
     );
 
-    alert('Categoría guardada correctamente');
     this.router.navigate(['/categorias']);
 
   }

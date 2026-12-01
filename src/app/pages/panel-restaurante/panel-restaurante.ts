@@ -11,6 +11,7 @@ import { RestuaranteService } from '../../services/restaurante';
   styleUrl: './panel-restaurante.scss',
 })
 export class PanelRestauranteComponent {
+  mensaje = signal('');
   restuaranteService = inject(RestuaranteService);
 
   restauranteChangeModel = signal<RestauranteConfig>({
@@ -48,9 +49,9 @@ export class PanelRestauranteComponent {
     const result = await this.modificarRestaurante(this.restauranteChangeModel());
 
     if (result) {
-      alert('Restaurante actualizado correctamente');
+      this.mensaje.set('Restaurante actualizado correctamente');
     } else {
-      alert('Error al actualizar el restaurante');
+      this.mensaje.set('Error al actualizar el restaurante');
     }
   }
 }

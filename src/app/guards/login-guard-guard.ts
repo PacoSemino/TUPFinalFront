@@ -7,6 +7,6 @@ export const loginGuard: CanActivateFn = () => {
   const router = inject(Router);
 
   return authService.isAuthenticated()
-    ? router.createUrlTree(['/'])
+    ? router.createUrlTree(['/panel'])
     : true;
 };

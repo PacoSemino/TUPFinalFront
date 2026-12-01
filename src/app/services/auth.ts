@@ -12,7 +12,7 @@ export class AuthService {
 
   async login(loginData: LoginRequest): Promise<boolean> {
     const response = await fetch(
-      'http://localhost:5000/api/auth/login',
+      'http://localhost:5186/api/auth/login',
       {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
@@ -25,7 +25,7 @@ export class AuthService {
 
   async register(registerData: RegisterRequest): Promise<boolean> {
     const response = await fetch(
-      'http://localhost:5000/api/users',
+      'http://localhost:5186/api/auth/register',
       {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
@@ -59,6 +59,6 @@ export class AuthService {
   }
 
   isAuthenticated(): boolean {
-    return !!this.getStoredToken();
+    return !!this.getStoredToken(); // La primera negación (!) convierte el valor en booleano e invierte su sentido. La segunda (!) lo vuelve a invertir
   }
 }

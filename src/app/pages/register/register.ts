@@ -11,6 +11,7 @@ import { AuthService } from '../../services/auth';
   styleUrl: '../login/auth.scss',
 })
 export class RegisterComponent {
+  mensaje = signal('');
   authService = inject(AuthService);
   router = inject(Router);
 
@@ -51,10 +52,9 @@ export class RegisterComponent {
     const result = await this.register(this.registerModel());
 
     if (result) {
-      alert('Registro exitoso');
       this.redirectToLogin();
     } else {
-      alert('Error en el registro');
+      this.mensaje.set('Error en el registro');
     }
   }
 }

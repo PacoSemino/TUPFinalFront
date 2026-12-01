@@ -13,6 +13,7 @@ import { Router, RouterLink } from '@angular/router';
 export class LoginComponent {
   authService = inject(AuthService);
   router = inject(Router);
+  mensaje = signal('');
 
   loginModel = signal<LoginRequest>({
     email: '',
@@ -40,10 +41,9 @@ export class LoginComponent {
     const result = await this.login(this.loginModel());
 
     if (result) {
-      alert('Inicio de sesión exitoso');
       this.redirectToDashboard();
     } else {
-      alert('Credenciales incorrectas o error de conexión');
+      this.mensaje.set('Credenciales incorrectas o error de conexión');
     }
   }
 }

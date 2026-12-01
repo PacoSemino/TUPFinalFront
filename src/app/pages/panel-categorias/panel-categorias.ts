@@ -10,6 +10,7 @@ import { CategoriasService } from '../../services/categorias';
   templateUrl: './panel-categorias.html',
 })
 export class PanelCategoriasComponent {
+  mensaje = signal('');
   private categoriasService = inject(CategoriasService);
   categorias = signal<Categoria[] | null>(null);
 
@@ -20,7 +21,7 @@ export class PanelCategoriasComponent {
   async onDelete(categoria: Categoria) {
     await this.categoriasService.delete(categoria.id);
     this.categorias.update(lista => lista?.filter(c => c.id !== categoria.id) ?? null);
-    alert('Categoría eliminada correctamente');
+    this.mensaje.set('Categoría eliminada correctamente');
   }
 
 

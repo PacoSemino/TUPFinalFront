@@ -13,6 +13,9 @@
 
     <input type="text" placeholder="Buscar producto"
       #busqueda (input)="nombre.set(busqueda.value)">
+      @if(busqueda.value.toLowerCase() == 'paco') {
+        <p>encontraste el easter egg</p>
+      }
 
     <select #filtro (change)="categoriaId.set(+filtro.value)">
       <option value="0">Todas las categorías</option>

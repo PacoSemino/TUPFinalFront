@@ -1,6 +1,10 @@
 <h1>Panel administrativo</h1>
 <p>{{ productoId ? 'Editar producto' : 'Nuevo producto' }}</p>
 
+@if (mensaje()) {
+  <p class="mensaje">{{ mensaje() }}</p>
+}
+
 @if (!productoId || actual()) {
   <form (submit)="onsubmit($event)">
 

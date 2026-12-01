@@ -11,6 +11,7 @@ import { DatosProducto, Producto } from '../../interfaces/producto';
   templateUrl: './panel-action-producto.html',
 })
 export class PanelActionProducto {
+  mensaje = signal('');
 
   productosService = inject(Productos);
   router = inject(Router);
@@ -63,10 +64,9 @@ export class PanelActionProducto {
         this.productoModel()
       );
 
-      alert('Producto guardado correctamente');
       this.router.navigate(['/categorias', this.categoriaId, 'productos']);
     } catch {
-      alert('Error al guardar producto');
+      this.mensaje.set('Error al guardar producto');
     }
   }
 
@@ -77,9 +77,9 @@ export class PanelActionProducto {
       );
 
       this.actual.set(producto);
-      alert('Promoción actualizada');
+      this.mensaje.set('Promoción actualizada');
     } catch {
-      alert('Error al actualizar promoción');
+      this.mensaje.set('Error al actualizar promoción');
     }
   }
 }

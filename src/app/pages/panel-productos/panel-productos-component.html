@@ -1,6 +1,10 @@
 <h1>Productos de la categoría</h1>
 <p>Bienvenido al panel de gestión de productos</p>
 
+@if (mensaje()) {
+  <p class="mensaje">{{ mensaje() }}</p>
+}
+
 <button [routerLink]="['/categorias', id, 'productos', 'crear']">
   Crear producto
 </button>

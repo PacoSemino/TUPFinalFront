@@ -10,6 +10,7 @@ import { Producto } from '../../interfaces/producto';
   templateUrl: './panel-productos-component.html',
 })
 export class PanelProductosComponent {
+  mensaje = signal('');
 
   productosService = inject(Productos);
   route = inject(ActivatedRoute);
@@ -29,9 +30,9 @@ export class PanelProductosComponent {
     try {
       await this.productosService.delete(producto.id);
       await this.ngOnInit();
-      alert('Producto eliminado correctamente');
+      this.mensaje.set('Producto eliminado correctamente');
     } catch {
-      alert('Error al eliminar el producto');
+      this.mensaje.set('Error al eliminar el producto');
     }
   }
 }

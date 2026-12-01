@@ -14,4 +14,8 @@
     </button>
 </form>
 
+@if (mensaje()) {
+  <p class="mensaje">{{ mensaje() }}</p>
+}
+
 <p>¿No tenés cuenta? <a routerLink="/register">Crear cuenta</a></p>
